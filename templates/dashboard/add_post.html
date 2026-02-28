@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block main-content %}
+
+<div class="row">
+        <!-- sidebar idar hai-->
+           {% include "dashboard/sidebar.html" %}
+
+    <!--right side content-->
+    <div class="col-md-9">
+        <h2>Add New Post</h2>
+
+        <form action="{% url "add_post" %}" method = "POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form |crispy }}
+            <button class="btn btn-warning" type="submit">Submit</button>
+            <br>
+        </form>
+        <br><br>
+
+
+    
+    </div>      
+    
+
+</div>
+
+{% endblock main-content %}

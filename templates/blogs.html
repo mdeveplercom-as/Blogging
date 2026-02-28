@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block main-content %}
+
+<div class="container mt-5">
+  <div class="row">
+
+    <!-- ================= Blog Content ================= -->
+    <div class="col-lg-8">
+
+      <article class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+
+          <!-- Title -->
+          <h1 class="font-weight-bold mb-2">
+            {{ single_blog.title }}
+          </h1>
+
+          <!-- Meta -->
+          <div class="text-muted mb-3">
+            {{ single_blog.created_at|timesince }} ago ·
+            <strong>{{ single_blog.author }}</strong>
+          </div>
+
+          <!-- Featured Image -->
+          <img
+            src="{{ single_blog.featured_image.url }}"
+            class="img-fluid rounded mb-4"
+            alt="{{ single_blog.title }}"
+          >
+
+          <!-- Short Description -->
+          <p class="lead text-muted">
+            {{ single_blog.short_descriptions }}
+          </p>
+
+          <hr>
+
+          <!-- Blog Body -->
+          <div class="blog-content text-dark">
+            {{ single_blog.blog_body }}
+          </div>
+
+        </div>
+
+        <!-- Comments Section -->
+        <h3>Comments ({{ comments.count }})</h3>
+
+        {% if comments %}
+          {% for comment in comments %}
+          <div class="card mb-2">
+            <div class="card-body">
+              <p class="card-text mb-0">{{ comment.comment }}</p>
+              <small>
+                By {{ comment.user }} | {{ comment.created_at|timesince }} ago
+              </small>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p>No comments yet.</p>
+        {% endif %}
+
+        <br>
+
+        <!-- Add Comment -->
+        {% if user.is_authenticated %}
+        <div class="form-group">
+          <form action="" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+              <textarea name="comment" class="form-control" placeholder="Write your comment"></textarea>
+              <input type="submit" value="Submit" class="btn btn-primary mt-2">
+            </div>
+          </form>
+        </div>
+        {% else %}
+          <p>Please <a href="{% url 'login' %}">login</a> to write a comment!</p>
+        {% endif %}
+
+      </article>
+
+    </div>
+
+    <!-- ================= Sidebar ================= -->
+    <div class="col-lg-4">
+
+      <!-- Categories -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="font-weight-bold border-bottom pb-2 mb-3">
+            Categories
+          </h5>
+
+          <ul class="list-unstyled mb-0">
+            {% for cat in categories %}
+            <li class="mb-2">
+              <a href="{% url 'post_by_categroy' cat.id %}" class="text-dark">
+                {{ cat.category_name }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Follow Us -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="font-weight-bold border-bottom pb-2 mb-3">
+            Follow Us
+          </h5>
+
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2">
+              <a href="https://github.com/your-username" target="_blank" class="text-dark">
+                🐙 GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/asad-khan-749869348" target="_blank" class="text-dark">
+                💼 LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock main-content %}

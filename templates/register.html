@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block main-content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh; background-color: #f4f6f8;">
+    <div class="card shadow-lg p-5" style="width: 100%; max-width: 420px; border-radius: 16px; border: none;">
+        
+        <!-- Card Heading -->
+        <h3 class="text-center mb-4 font-weight-bold text-primary" style="font-family: 'Playfair Display', serif;">
+            Create Your Account
+        </h3>
+
+        <!-- Form -->
+        <form action="{% url 'register' %}" method="POST" novalidate>
+            {% csrf_token %}
+            {{ form|crispy }}
+
+            <button type="submit" class="btn btn-primary btn-block mt-4 font-weight-bold py-2">
+                Register
+            </button>
+        </form>
+
+        <!-- Bottom Link -->
+        <p class="text-center mt-3 text-muted" style="font-size: 0.9rem;">
+            Already have an account? 
+            <a href="{% url 'login' %}" class="text-primary font-weight-bold">Login here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock main-content %}

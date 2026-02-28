@@ -1,0 +1,294 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Blog </title>
+
+    <!-- ================= CSS FILES ================= -->
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link href="{% static 'css/Blogging.css' %}" rel="stylesheet">
+    
+    <!-- PWA/Mobile Meta Tags -->
+    <meta name="theme-color" content="#007bff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}">
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+    <link href="{% static 'css/footer.css' %}" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f8;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card {
+            transition: all 0.3s ease-in-out;
+            border-radius: 10px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .nav a:hover {
+            color: #007bff !important;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffc107 !important;
+            text-decoration: none;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .mobile-hidden {
+                display: none !important;
+            }
+            
+            .mobile-full-width {
+                width: 100% !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            
+            .mobile-text-center {
+                text-align: center !important;
+            }
+            
+            .mobile-padding {
+                padding: 10px !important;
+            }
+        }
+        
+        /* Desktop optimizations */
+        @media (min-width: 992px) {
+            .desktop-show {
+                display: block !important;
+            }
+            
+            .desktop-padding {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= Header ================= -->
+    <header class="blog-header py-3 mb-4 border-bottom">
+        <div class="row align-items-center">
+
+            <!-- Logo -->
+            <div class="col-md-4">
+                <a class="blog-header-logo text-dark font-weight-bold" href="/">
+                     Blogging
+                </a>
+            </div>
+
+            <!-- Search -->
+            <div class="col-md-4">
+                <form action="{% url 'search' %}" method="GET">
+                    <div class="input-group">
+                        <input class="form-control" type="text" name="keyword"
+                               value="{{ keyword|default:'' }}"
+                               placeholder="Search posts...">
+                        <div class="input-group-append">
+                            <button class="btn btn-info" type="submit">Search</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Auth -->
+            <div class="col-md-4 text-right">
+                {% if not user.is_authenticated %}
+                    <a class="btn btn-sm btn-warning mr-2" href="{% url 'login' %}">Login</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'register' %}">Register</a>
+                {% else %}
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'dashboard' %}">Dashboard</a>
+                    {% comment %} <span class="mr-2"> <strong>{{ user.username }}</strong></span> {% endcomment %}
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'logout' %}">Logout</a>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ================= Categories ================= -->
+    <div class="nav-scroller py-1 mb-4">
+        <nav class="nav d-flex justify-content-between">
+            {% for cat in categories %}
+                <a class="p-2 text-muted" href="{% url 'post_by_categroy' cat.id %}">
+                    {{ cat.category_name }}
+                </a>
+            {% endfor %}
+        </nav>
+    </div>
+
+    <!-- ================= Main Content ================= -->
+    <main>
+        {% block main-content %}
+        {% endblock main-content %}
+    </main>
+
+</div>
+<br><br><br><br><br>
+<br><br>
+<!-- ================= Footer ================= -->
+<footer class="apex-footer">
+  <div class="container">
+    <div class="apex-shell">
+
+      <!-- Top Row -->
+      <div class="row align-items-center apex-top">
+
+        <!-- Brand -->
+        <div class="col-lg-3 col-md-12 mb-3 mb-lg-0">
+          <div class="apex-brand">
+            <span class="brand-dot"></span>
+            <h6>MY<span>SITE</span></h6>
+          </div>
+          <small class="apex-sub">All Rights Reserved</small>
+        </div>
+
+        <!-- Links -->
+        <div class="col-lg-6 col-md-12 text-center mb-3 mb-lg-0">
+          <nav class="apex-nav">
+            <a href="/">HOME</a>
+            <a href="{% url "categories" %}">BLOGS</a>
+            <a href="{% url "categories" %}">CATEGORIES</a>
+            {% comment %} <a href="/contact">CONTACT</a> {% endcomment %}
+          </nav>
+        </div>
+
+        <!-- Status -->
+        <div class="col-lg-3 col-md-12 text-center text-lg-right">
+          <div class="apex-status">
+            <span class="live-dot"></span>
+            <small>ALL SYSTEMS OPERATIONAL</small>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="apex-divider"></div>
+
+      <!-- Bottom Row -->
+      <div class="row align-items-center apex-bottom">
+
+        <!-- Left: Copyright -->
+        <div class="col-md-6 text-center text-md-left mb-2 mb-md-0">
+          <p class="mb-0 copyright-text">
+            © 2026 ASAD KHAN · VERSION 5.0
+          </p>
+        </div>
+
+        <!-- Right: Social Links -->
+        <div class="col-md-6 text-center text-md-right">
+          <div class="apex-social">
+            <a href="https://github.com/asadkhan21444" target="_blank" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/asad-khan-749869348" target="_blank" title="LinkedIn">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" title="X (Twitter)">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ================= JS FILES ================= -->
+<!-- jQuery 3.5.1 -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<!-- Bootstrap 4 Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="{% static 'js/Blogging.js' %}"></script>
+
+<!-- Mobile Detection & PWA Scripts -->
+<script>
+    // Device detection
+    (function() {
+        const ua = navigator.userAgent;
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+        const isTablet = /iPad|Tablet|PlayBook|Silk/i.test(ua);
+        
+        if (isMobile) {
+            document.body.classList.add('mobile-device');
+        } else if (isTablet) {
+            document.body.classList.add('tablet-device');
+        } else {
+            document.body.classList.add('desktop-device');
+        }
+        
+        // Touch detection
+        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+            document.body.classList.add('touch-device');
+        } else {
+            document.body.classList.add('no-touch-device');
+        }
+        
+        console.log('Device detected:', document.body.className);
+    })();
+    
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('{% static "js/sw.js" %}').then(
+                function(registration) {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                },
+                function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                }
+            );
+        });
+    }
+    
+    // Performance monitoring
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            const loadTime = window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart;
+            console.log('Page load time: ' + loadTime + 'ms');
+        }, 0);
+    });
+</script>
+
+</body>
+</html>

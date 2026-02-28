@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block main-content %}
+
+<!-- Search Heading -->
+<div class="mb-4">
+  <h4 class="text-uppercase font-weight-bold text-dark" style="letter-spacing: 2px;">
+    Search Results for: "{{ keyword }}"
+  </h4>
+  <hr>
+</div>
+
+{% if blogs %}
+<div class="row">
+
+  {% for blg in blogs %}
+  <div class="col-md-6 mb-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+
+        <h4 class="card-title">
+          <a href="{% url 'blogs' blg.slug %}" class="text-dark">
+            {{ blg.title }}
+          </a>
+        </h4>
+
+        <small class="text-muted d-block mb-2">
+          {{ blg.created_at|timesince }} ago | {{ blg.author }}
+        </small>
+
+        <p class="card-text text-muted">
+          {{ blg.short_descriptions | truncatewords:16 }}
+        </p>
+
+        <a href="{% url 'blogs' blg.slug %}" class="btn btn-sm btn-outline-primary">
+          Read More
+        </a>
+
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% else %}
+
+<!-- No Results Found -->
+<div class="alert alert-warning text-center shadow-sm">
+  <h5 class="mb-2">No results found</h5>
+  <p class="mb-0">
+    We couldn't find any posts matching
+    <strong>"{{ keyword }}"</strong>.
+    Try a different search term.
+  </p>
+</div>
+
+{% endif %}
+
+{% endblock main-content %}

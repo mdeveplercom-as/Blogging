@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block main-content %}
+
+<div class="row">
+        <!-- sidebar idar hai-->
+           {% include "dashboard/sidebar.html" %}
+
+    <!--right side content-->
+    <div class="col-md-9">
+        <h2>All Category</h2>
+        <a href="{% url "add_category" %}" class="btn btn-dark text-light float-right mb-2">Add New</a>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover mb-0">
+        <thead class="bg-light">
+            <tr>
+                <th>No</th>
+                <th>Category Name</th>
+                <th>Created at</th>
+                <th>Updated at</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!--blogs/context_processors hai na raghi -->
+           
+            {% for cat in categories %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ cat.category_name }}</td>
+                <td>{{ cat.created_at|timesince  }}</td>
+                <td>{{ cat.updated_at |timesince }}</td>
+                <td>
+                    <a href="{% url "edit_category" cat.id %}" class="btn btn-sm btn-light text-primary border">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'delete_category' cat.id %}" class="btn btn-sm btn-light text-danger border">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+
+
+        
+    
+</div>
+
+</div>
+<br><br><br><br><br><br>
+
+{% endblock main-content %}

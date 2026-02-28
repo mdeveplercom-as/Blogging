@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block main-content %}
+
+<!-- Category Title -->
+<div class="mb-4">
+  <h3 class="text-uppercase font-weight-bold text-dark" style="letter-spacing: 2px;">
+    Category: {{ category.category_name }}
+  </h3>
+  <hr>
+</div>
+
+{% if posts %}
+<div class="row">
+
+  {% for post in posts %}
+  <div class="col-md-6 mb-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+
+        <h4 class="card-title">
+          <a href="{% url 'blogs' post.slug %}" class="text-dark">
+            {{ post.title }}
+          </a>
+        </h4>
+
+        <small class="text-muted d-block mb-2">
+          {{ post.created_at|timesince }} ago - {{ post.author }}
+        </small>
+
+        <p class="card-text text-muted">
+          {{ post.short_descriptions | truncatewords:16 }}
+        </p>
+
+        <a href="{% url 'blogs' post.slug %}" class="btn btn-sm btn-outline-primary">
+          Read More
+        </a>
+
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% else %}
+
+<!-- Empty State -->
+<div class="alert alert-warning text-center shadow-sm">
+  <h5 class="mb-1">No posts found</h5>
+  <p class="mb-0">There are no posts available in this category yet.</p>
+</div>
+
+{% endif %}
+
+{% endblock main-content %}

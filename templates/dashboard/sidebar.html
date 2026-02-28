@@ -1,0 +1,13 @@
+<div class="col-md-3">
+            <div class="nav flex-column nav-pills bg-light" aria-orientation="vertical">
+            <a href="{% url 'dashboard' %}"class="nav-link text-dark {% if '/dashboard/' == request.path %}bg-white text-dark border border-warning{% endif %}">Dashboard</a>  
+            {% if perms.auth.view_user %}             
+            <a href="{% url 'users' %}"class="nav-link text-dark {% if '/users/' in request.path %}bg-white text-dark border border-warning{% endif %}">User</a>  
+            {% endif %}         
+            <a href="{% url 'categories' %}"class="nav-link text-dark {% if '/categories/' in request.path %}bg-white text-dark border border-warning{% endif %}">Categories</a>
+               
+            <a href="{% url 'post' %}" class="nav-link text-dark {% if '/post/' in request.path %}bg-white text-dark border border-warning{% endif %}">Post </a>
+            {% comment %} <a href="" class="nav-link text-dark">Logout</a> {% endcomment %}
+            </div>
+</div>
+

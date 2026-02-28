@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block main-content %}
+
+<div class="row">
+        <!-- sidebar idar hai-->
+           {% include "dashboard/sidebar.html" %}
+
+    <!--right side content-->
+    <div class="col-md-9">
+        <h2>Edit User</h2>
+
+        {% if perms.auth.add_user %}
+        <form action="" method = "POST">
+            {% csrf_token %}
+            {{ form |crispy }}
+            <button class="btn btn-warning" type="submit">Submit</button>
+            <br>
+        </form>
+        {% else %}
+        <h5>You don't have permission to add user</h5>
+        {% endif %}
+        <br><br>    
+    </div>      
+</div>
+
+{% endblock main-content %}

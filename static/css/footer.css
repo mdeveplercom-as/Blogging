@@ -1,0 +1,415 @@
+/* static/css/footer.css */
+
+/* ================= ADVANCED FOOTER DESIGN ================= */
+
+.apex-footer {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #b0b7c3;
+    padding: 50px 0 25px;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.apex-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        #ff6b6b, 
+        #4ecdc4, 
+        #45b7d1, 
+        #96ceb4, 
+        #feca57, 
+        #ff9ff3
+    );
+    background-size: 400% 100%;
+    animation: gradientShift 10s ease infinite;
+}
+
+.apex-footer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.apex-shell {
+    position: relative;
+    z-index: 1;
+}
+
+/* Brand Section */
+.apex-brand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.brand-dot {
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.apex-brand h6 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+}
+
+.apex-brand h6 span {
+    color: #4ecdc4;
+    -webkit-text-fill-color: #4ecdc4;
+}
+
+.apex-sub {
+    font-size: 0.8rem;
+    color: #8a94a6;
+    letter-spacing: 0.5px;
+}
+
+/* Navigation */
+.apex-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.apex-nav a {
+    color: #b0b7c3;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding: 5px 0;
+    position: relative;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.apex-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    transition: width 0.3s ease;
+}
+
+.apex-nav a:hover {
+    color: white;
+    transform: translateY(-2px);
+}
+
+.apex-nav a:hover::after {
+    width: 100%;
+}
+
+/* Status */
+.apex-status {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #2ecc71;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 8px #2ecc71;
+    animation: blink 1.5s infinite;
+}
+
+.live-dot::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: #2ecc71;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: pulse 2s infinite;
+}
+
+.apex-status small {
+    font-size: 0.8rem;
+    color: #8a94a6;
+    letter-spacing: 0.5px;
+}
+
+/* Divider */
+.apex-divider {
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.15), 
+        transparent
+    );
+    margin: 25px 0;
+}
+
+/* Copyright */
+.copyright-text {
+    font-size: 0.85rem;
+    color: #8a94a6;
+    letter-spacing: 0.3px;
+}
+
+.copyright-text:hover {
+    color: #4ecdc4;
+}
+
+/* Social Links */
+.apex-social {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.apex-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    color: #b0b7c3;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+}
+
+.apex-social a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    transition: left 0.4s ease;
+}
+
+.apex-social a i {
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.apex-social a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.apex-social a:hover::before {
+    left: 0;
+}
+
+.apex-social a:hover i {
+    color: white;
+    transform: rotate(360deg);
+}
+
+/* Social Tooltips */
+.apex-social a[title] {
+    position: relative;
+}
+
+.apex-social a[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26, 26, 46, 0.95);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.3s ease;
+}
+
+.apex-social a[title]:hover::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(26, 26, 46, 0.95);
+    margin-bottom: -2px;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .apex-footer {
+        padding: 40px 0 20px;
+    }
+    
+    .apex-nav {
+        gap: 20px;
+    }
+    
+    .apex-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .apex-footer {
+        padding: 30px 0 15px;
+        margin-top: 60px;
+    }
+    
+    .apex-top {
+        text-align: center;
+    }
+    
+    .apex-brand {
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+    
+    .apex-nav {
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .apex-status {
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .apex-bottom {
+        text-align: center;
+    }
+    
+    .copyright-text {
+        text-align: center !important;
+        margin-bottom: 15px;
+    }
+    
+    .apex-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .apex-footer {
+        padding: 25px 0 15px;
+    }
+    
+    .apex-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .apex-nav a {
+        font-size: 0.85rem;
+    }
+    
+    .apex-brand h6 {
+        font-size: 1.4rem;
+    }
+    
+    .apex-social a {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Accessibility */
+.apex-nav a:focus,
+.apex-social a:focus {
+    outline: 2px solid #4ecdc4;
+    outline-offset: 3px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .apex-footer {
+        background: linear-gradient(135deg, #0f0f1a 0%, #0a0a14 100%);
+    }
+}
